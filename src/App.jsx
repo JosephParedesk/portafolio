@@ -10,12 +10,14 @@ const DEMOS = {
   retorna: "https://retorna-joseph.vercel.app",
   kontia: "https://kontia-joseph.vercel.app/login",
   surco: "https://surco-joseph.vercel.app",
+  comanda: "https://comanda-joseph.vercel.app",
 };
 
 const PROYECTOS = [
   { id: "retorna", nombre: "Retorna", dato: "Motor de reglas · Java y React", img: "/img/retorna-tienda.png" },
   { id: "kontia", nombre: "Kontia", dato: "SaaS de punto de venta y ERP · Java y React", img: "/img/kontia-inicio.png" },
   { id: "surco", nombre: "Surco", dato: "Plataforma comunitaria · Flutter y Java", img: "/img/surco-tablero.png" },
+  { id: "comanda", nombre: "Comanda", dato: "Sistema para restaurantes · React", img: "/img/comanda-estacion.png" },
 ];
 
 const TECNOLOGIAS = ["Java 21", "Spring Boot", "Arquitectura limpia", "React", "TypeScript", "Flutter", "PostgreSQL", "MySQL", "Docker", "GitHub Actions", "Pruebas automáticas"];
@@ -32,6 +34,7 @@ export default function App() {
         <Retorna />
         <Kontia />
         <Surco />
+        <Comanda />
         <Trabajo />
         <Contacto />
       </main>
@@ -86,7 +89,7 @@ function Indice() {
   const [activo, setActivo] = useState(0);
   return (
     <section className="indice" id="proyectos" aria-labelledby="t-proyectos">
-      <Sube as="h2" id="t-proyectos" className="titulo-seccion">Tres proyectos</Sube>
+      <Sube as="h2" id="t-proyectos" className="titulo-seccion">Cuatro proyectos</Sube>
       <div className="indice__cuerpo">
         <ul className="indice__lista">
           {PROYECTOS.map((p, i) => (
@@ -247,6 +250,45 @@ function Surco() {
   );
 }
 
+/* ---------- Comanda: las dos pantallas se cruzan con el scroll ---------- */
+const VISTAS_COMANDA = [
+  ["Cliente", "Pide a domicilio desde su casa y sigue el pedido en vivo."],
+  ["Mesero", "Toma el pedido en el celular, con notas para cocina, y sabe cuándo un plato está listo."],
+  ["Estación", "El plano de mesas: libres, ocupadas, cuántas sillas y el pedido general de cada una."],
+  ["Cocina", "Las comandas ordenadas por tiempo de espera, de la cola a listas para salir."],
+  ["Caja", "Cobra con propina, divide la cuenta, despacha domicilios y cierra el día."],
+  ["Administrador", "Decide si los meseros usan celular o solo la estación, y edita menú, mesas y perfiles."],
+];
+
+function Comanda() {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const yAtras = useTransform(scrollYProgress, [0, 1], ["10%", "-10%"]);
+  const yFrente = useTransform(scrollYProgress, [0, 1], ["30%", "-25%"]);
+  return (
+    <section className="capitulo capitulo--comanda" id="comanda" aria-labelledby="t-comanda">
+      <Cabeza id="comanda" nombre="Comanda" que="Del celular del mesero a la cocina, sin papelitos. Un sistema completo para restaurantes." />
+      <div className="comanda__pantallas" ref={ref}>
+        <motion.img className="comanda__atras" style={{ y: yAtras }} src="/img/comanda-estacion.png" width="1440" height="900" loading="lazy"
+          alt="Estación de mesero de Comanda: plano de mesas libres, ocupadas y por pagar, con sus sillas y lo que lleva cada cuenta." />
+        <motion.img className="comanda__frente" style={{ y: yFrente }} src="/img/comanda-cocina.png" width="1440" height="900" loading="lazy"
+          alt="Pantalla de cocina de Comanda: comandas en cola, preparando y listas, con notas y minutos de espera." />
+      </div>
+      <Sube as="p" className="comanda__intro">Seis vistas, una por perfil. Lo que el mesero envía desde su celular aparece al instante en la pantalla de cocina, y cuando cocina lo marca listo le avisa al mesero. Ábrelas en dos pestañas y míralo pasar.</Sube>
+      <ul className="comanda__vistas">
+        {VISTAS_COMANDA.map(([t, p], i) => (
+          <Sube as="li" key={t} delay={(i % 3) * 0.1}><h3>{t}</h3><p>{p}</p></Sube>
+        ))}
+      </ul>
+      <Sube as="p" className="datos">React 19 · Vite · Motion · estado compartido entre pestañas · diseñado para cambiar a una API con WebSocket sin tocar las vistas.</Sube>
+      <Sube className="enlaces">
+        <EnVivo href={DEMOS.comanda} />
+        <a href={`${GITHUB}/comanda`}>Código →</a>
+      </Sube>
+    </section>
+  );
+}
+
 /* ---------- Cómo trabajo ---------- */
 const PRACTICAS = [
   { titulo: "Arquitectura limpia", texto: "El dominio no depende de ningún framework. Las dependencias apuntan hacia adentro y ArchUnit hace fallar la compilación si alguien rompe la regla.",
@@ -294,7 +336,7 @@ function Contacto() {
         <Palabras className="contacto__frase" texto="¿Tienes un proyecto o una vacante? Escríbeme y lo hablamos." />
         <h2 id="t-contacto" className="visualmente-oculto">Contacto</h2>
         <Sube as="p" className="contacto__nota" delay={0.2}>
-          Todo el código de Retorna, Kontia y Surco está en mi <a href={GITHUB}>GitHub</a>, con su documentación y sus pruebas. También estoy en <a href={LINKEDIN}>LinkedIn</a>. Vivo en Colombia y trabajo en español.
+          Todo el código de Retorna, Kontia, Surco y Comanda está en mi <a href={GITHUB}>GitHub</a>, con su documentación y sus pruebas. También estoy en <a href={LINKEDIN}>LinkedIn</a>. Vivo en Colombia y trabajo en español.
         </Sube>
       </div>
       <Sube y={60}>
