@@ -252,7 +252,7 @@ function Surco() {
 
 /* ---------- Comanda: las dos pantallas se cruzan con el scroll ---------- */
 const VISTAS_COMANDA = [
-  ["Cliente", "Pide a domicilio desde su casa y sigue el pedido en vivo."],
+  ["Cliente", "La web del local: la hamburguesa de la semana se arma ingrediente por ingrediente al bajar, las bebidas giran, hay cupones y el pedido se sigue en vivo."],
   ["Mesero", "Toma el pedido en el celular, con notas para cocina, y sabe cuándo un plato está listo."],
   ["Estación", "El plano de mesas: libres, ocupadas, cuántas sillas y el pedido general de cada una."],
   ["Cocina", "Las comandas ordenadas por tiempo de espera, de la cola a listas para salir."],
@@ -269,8 +269,8 @@ function Comanda() {
     <section className="capitulo capitulo--comanda" id="comanda" aria-labelledby="t-comanda">
       <Cabeza id="comanda" nombre="Comanda" que="Del celular del mesero a la cocina, sin papelitos. Un sistema completo para restaurantes." />
       <div className="comanda__pantallas" ref={ref}>
-        <motion.img className="comanda__atras" style={{ y: yAtras }} src="/img/comanda-estacion.png" width="1440" height="900" loading="lazy"
-          alt="Estación de mesero de Comanda: plano de mesas libres, ocupadas y por pagar, con sus sillas y lo que lleva cada cuenta." />
+        <motion.img className="comanda__atras" style={{ y: yAtras }} src="/img/comanda-cliente.png" width="1440" height="900" loading="lazy"
+          alt="Web del cliente de Comanda: foto grande de una hamburguesa y la pregunta de si recoge el pedido o se lo llevan." />
         <motion.img className="comanda__frente" style={{ y: yFrente }} src="/img/comanda-cocina.png" width="1440" height="900" loading="lazy"
           alt="Pantalla de cocina de Comanda: comandas en cola, preparando y listas, con notas y minutos de espera." />
       </div>
