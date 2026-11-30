@@ -7,9 +7,9 @@ const GITHUB = "https://github.com/JosephParedesk";
 const LINKEDIN = "https://www.linkedin.com/in/joseph-paredes-4118783b2/";
 const CORREO = "alejitoparedes2006@gmail.com";
 const DEMOS = {
-  retorna: "https://retorna-mu.vercel.app",
-  kontia: "https://kontia-phi.vercel.app/login",
-  surco: "https://surco-lake.vercel.app",
+  retorna: "https://retorna-joseph.vercel.app",
+  kontia: "https://kontia-joseph.vercel.app/login",
+  surco: "https://surco-joseph.vercel.app",
 };
 
 const PROYECTOS = [
