@@ -253,7 +253,7 @@ function Surco() {
 /* ---------- Comanda: las dos pantallas se cruzan con el scroll ---------- */
 const VISTAS_COMANDA = [
   ["Cliente", "La web del local: la hamburguesa de la semana se arma ingrediente por ingrediente al bajar, las bebidas giran, hay cupones y el pedido se sigue en vivo."],
-  ["Mesero", "Toma el pedido en el celular, con notas para cocina, y sabe cuándo un plato está listo."],
+  ["Mesero", "Entra con su PIN desde el celular, toma el pedido con notas y sabe cuándo un plato está listo."],
   ["Estación", "El plano de mesas: libres, ocupadas, cuántas sillas y el pedido general de cada una."],
   ["Cocina", "Las comandas ordenadas por tiempo de espera, de la cola a listas para salir."],
   ["Caja", "Cobra con propina, divide la cuenta, despacha domicilios y cierra el día."],
@@ -274,16 +274,17 @@ function Comanda() {
         <motion.img className="comanda__frente" style={{ y: yFrente }} src="/img/comanda-cocina.png" width="1440" height="900" loading="lazy"
           alt="Pantalla de cocina de Comanda: comandas en cola, preparando y listas, con notas y minutos de espera." />
       </div>
-      <Sube as="p" className="comanda__intro">Seis vistas, una por perfil. Lo que el mesero envía desde su celular aparece al instante en la pantalla de cocina, y cuando cocina lo marca listo le avisa al mesero. Ábrelas en dos pestañas y míralo pasar.</Sube>
+      <Sube as="p" className="comanda__intro">Seis vistas, una por perfil, conectadas en tiempo real. La demo crea tu propio restaurante en el servidor y te muestra un código QR: escanéalo, entra como mesero desde tu celular y el pedido aparece al instante en la cocina del computador.</Sube>
       <ul className="comanda__vistas">
         {VISTAS_COMANDA.map(([t, p], i) => (
           <Sube as="li" key={t} delay={(i % 3) * 0.1}><h3>{t}</h3><p>{p}</p></Sube>
         ))}
       </ul>
-      <Sube as="p" className="datos">React 19 · Vite · Motion · estado compartido entre pestañas · diseñado para cambiar a una API con WebSocket sin tocar las vistas.</Sube>
+      <Sube as="p" className="datos">Java 21 · Spring Boot · PostgreSQL · WebSocket · React 19 · Motion. Las reglas viven en el servidor y la base resuelve las carreras: dos cajas no cobran dos veces la misma cuenta ni dos meseros abren dos cuentas en la misma mesa.</Sube>
       <Sube className="enlaces">
         <EnVivo href={DEMOS.comanda} />
-        <a href={`${GITHUB}/comanda`}>Código →</a>
+        <a href={`${GITHUB}/comanda-backend`}>Código del backend →</a>
+        <a href={`${GITHUB}/comanda`}>Código del frontend →</a>
       </Sube>
     </section>
   );
