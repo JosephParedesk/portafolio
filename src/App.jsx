@@ -17,7 +17,8 @@ const PROYECTOS = [
   { id: "retorna", nombre: "Retorna", dato: "Motor de reglas · Java y React", img: "/img/retorna-tienda.png" },
   { id: "kontia", nombre: "Kontia", dato: "SaaS de punto de venta y ERP · Java y React", img: "/img/kontia-inicio.png" },
   { id: "surco", nombre: "Surco", dato: "Plataforma comunitaria · Flutter y Java", img: "/img/surco-tablero.png" },
-  { id: "comanda", nombre: "Comanda", dato: "Sistema para restaurantes · React", img: "/img/comanda-estacion.png" },
+  { id: "comanda", nombre: "Comanda", dato: "Restaurantes en tiempo real · Java y React", img: "/img/comanda-estacion.png" },
+  { id: "lupa", nombre: "Lupa", dato: "Lector de facturas con IA · Java y React", img: "/img/lupa-revision.jpg" },
 ];
 
 const TECNOLOGIAS = ["Java 21", "Spring Boot", "Arquitectura limpia", "React", "TypeScript", "Flutter", "PostgreSQL", "MySQL", "Docker", "GitHub Actions", "Pruebas automáticas"];
@@ -35,6 +36,7 @@ export default function App() {
         <Kontia />
         <Surco />
         <Comanda />
+        <Lupa />
         <Trabajo />
         <Contacto />
       </main>
@@ -89,7 +91,7 @@ function Indice() {
   const [activo, setActivo] = useState(0);
   return (
     <section className="indice" id="proyectos" aria-labelledby="t-proyectos">
-      <Sube as="h2" id="t-proyectos" className="titulo-seccion">Cuatro proyectos</Sube>
+      <Sube as="h2" id="t-proyectos" className="titulo-seccion">Cinco proyectos</Sube>
       <div className="indice__cuerpo">
         <ul className="indice__lista">
           {PROYECTOS.map((p, i) => (
@@ -290,6 +292,43 @@ function Comanda() {
   );
 }
 
+/* ---------- Lupa: la factura entra, los errores salen ---------- */
+const PASOS_LUPA = [
+  ["Lee", "Claude Opus 5.5 convierte la foto o el PDF en datos con salida estructurada. Lo que no se lee con seguridad vuelve vacío y marcado, nunca inventado."],
+  ["Revisa", "Reglas propias en Java, sin IA: el dígito de verificación del NIT con el algoritmo de la DIAN, cada producto, el IVA de cada tarifa y el total."],
+  ["Corrige", "Lo que no cuadra sale resaltado en su campo; al corregirlo el servidor vuelve a validar al instante. Luego se descarga en JSON o en CSV para Excel."],
+];
+
+function Lupa() {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const yAtras = useTransform(scrollYProgress, [0, 1], ["12%", "-8%"]);
+  const yFrente = useTransform(scrollYProgress, [0, 1], ["28%", "-22%"]);
+  return (
+    <section className="capitulo capitulo--lupa" id="lupa" aria-labelledby="t-lupa">
+      <Cabeza id="lupa" nombre="Lupa" que="La IA lee la factura del proveedor; la aritmética decide si se le cree." />
+      <div className="comanda__pantallas" ref={ref}>
+        <motion.img className="comanda__atras" style={{ y: yAtras }} src="/img/lupa-inicio.png" width="1440" height="900" loading="lazy"
+          alt="Portada de Lupa: arrastrar una factura o probar con una de las tres facturas de ejemplo." />
+        <motion.img className="comanda__frente lupa__frente" style={{ y: yFrente }} src="/img/lupa-revision.jpg" width="800" height="506" loading="lazy"
+          alt="Revisión en Lupa: la factura a un lado y los datos al otro, con la línea que no cuadra marcada en rojo." />
+      </div>
+      <Sube as="p" className="comanda__intro">Digitar facturas de proveedores es lento y se presta a errores. Lupa no solo usa IA: desconfía de ella. Prueba la factura de ejemplo con un error de suma y mira cómo lo encuentra.</Sube>
+      <ul className="comanda__vistas">
+        {PASOS_LUPA.map(([t, p], i) => (
+          <Sube as="li" key={t} delay={i * 0.1}><h3>{t}</h3><p>{p}</p></Sube>
+        ))}
+      </ul>
+      <Sube as="p" className="datos">Java 21 · Spring Boot · SDK oficial de Anthropic · Claude Opus 5.5 · PDFBox · React 19 · Motion. Cupo diario por visitante, archivos revisados por sus primeros bytes y pruebas que no gastan dinero (la IA se simula).</Sube>
+      <Sube className="enlaces">
+        <EnVivo href="https://lupa-joseph.vercel.app/?ejemplo=factura-error-suma.png">Ver un ejemplo en vivo</EnVivo>
+        <a href={`${GITHUB}/lupa-backend`}>Código del backend →</a>
+        <a href={`${GITHUB}/lupa`}>Código del frontend →</a>
+      </Sube>
+    </section>
+  );
+}
+
 /* ---------- Cómo trabajo ---------- */
 const PRACTICAS = [
   { titulo: "Arquitectura limpia", texto: "El dominio no depende de ningún framework. Las dependencias apuntan hacia adentro y ArchUnit hace fallar la compilación si alguien rompe la regla.",
@@ -337,7 +376,7 @@ function Contacto() {
         <Palabras className="contacto__frase" texto="¿Tienes un proyecto o una vacante? Escríbeme y lo hablamos." />
         <h2 id="t-contacto" className="visualmente-oculto">Contacto</h2>
         <Sube as="p" className="contacto__nota" delay={0.2}>
-          Todo el código de Retorna, Kontia, Surco y Comanda está en mi <a href={GITHUB}>GitHub</a>, con su documentación y sus pruebas. También estoy en <a href={LINKEDIN}>LinkedIn</a>. Vivo en Colombia y trabajo en español.
+          Todo el código de Retorna, Kontia, Surco, Comanda y Lupa está en mi <a href={GITHUB}>GitHub</a>, con su documentación y sus pruebas. También estoy en <a href={LINKEDIN}>LinkedIn</a>. Vivo en Colombia y trabajo en español.
         </Sube>
       </div>
       <Sube y={60}>

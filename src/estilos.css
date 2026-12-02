@@ -306,3 +306,9 @@ a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 2px
   .comanda__pantallas img { width: 88%; }
   .comanda__vistas { grid-template-columns: 1fr; gap: 28px; }
 }
+
+/* ---------- Lupa: tinta y resaltador ---------- */
+.capitulo--lupa { background: #111110; }
+.capitulo--lupa .boton--claro { color: #111110; background: #facc15; }
+.capitulo--lupa .capitulo__nombre { color: #facc15; }
+.lupa__frente { outline-color: #111110; }
